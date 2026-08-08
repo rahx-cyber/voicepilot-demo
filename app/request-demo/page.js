@@ -36,18 +36,8 @@ const handleSubmit = async (e) => {
     setLoading(true);
     setErrorMsg("");
     try {
-      const form = e.currentTarget;
-      await submitNetlifyForm("request-demo", {
-        name: form.name.value,
-        businessName: form.businessName.value,
-        businessWebsite: form.businessWebsite.value,
-        email: form.email.value,
-        phone: form.phone.value,
-        industry: form.industry.value,
-        reception: form.reception.value,
-        volume: form.volume.value,
-        challenge: form.challenge.value,
-      });
+const form = e.currentTarget;
+      await submitNetlifyForm(form, "request-demo");
       setSubmitted(true);
     } catch (err) {
       console.error("[VoicePilot] request-demo form error", err);
@@ -94,9 +84,11 @@ const handleSubmit = async (e) => {
             </motion.div>
           ) : (
 <form
+              name="request-demo"
               onSubmit={handleSubmit}
               className="space-y-6 rounded-3xl border border-line bg-white p-8 shadow-xl shadow-ink/5 sm:p-10"
             >
+              <input type="hidden" name="form-name" value="request-demo" />
               <div className="grid gap-6 sm:grid-cols-2">
                 {FIELDS.map((f) => (
                   <div key={f.name} className={f.name === "businessWebsite" ? "sm:col-span-2" : ""}>

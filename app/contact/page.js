@@ -14,12 +14,8 @@ const handleSubmit = async (e) => {
     setLoading(true);
     setErrorMsg("");
     try {
-      const form = e.currentTarget;
-      await submitNetlifyForm("contact", {
-        name: form.name.value,
-        email: form.email.value,
-        message: form.message.value,
-      });
+const form = e.currentTarget;
+      await submitNetlifyForm(form, "contact");
       setSubmitted(true);
     } catch (err) {
       console.error("[VoicePilot] contact form error", err);
@@ -60,9 +56,11 @@ const handleSubmit = async (e) => {
               </div>
             ) : (
 <form
+                name="contact"
                 onSubmit={handleSubmit}
                 className="space-y-5 rounded-3xl border border-line bg-white p-8 shadow-xl shadow-ink/5"
               >
+                <input type="hidden" name="form-name" value="contact" />
                 <div>
                   <label className="mb-1.5 block text-sm font-medium text-ink" htmlFor="c-name">
                     Name
