@@ -1,6 +1,8 @@
-[build]
-  command = "npm run build"
-  publish = ".next"
+# Netlify configuration for the Next.js runtime.
+# The @netlify/plugin-nextjs plugin manages the build and output directory
+# itself, so we do NOT set a manual `command` or `publish` here — adding
+# them conflicts with the plugin and causes the deploy to fail.
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"
+
