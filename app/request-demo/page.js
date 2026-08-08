@@ -29,13 +29,15 @@ const FIELDS = [
 export default function RequestDemoPage() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
 
 const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
+    setErrorMsg("");
     try {
       const form = e.currentTarget;
-      await submitNetlifyForm(form, "request-demo", {
+      await submitNetlifyForm("request-demo", {
         name: form.name.value,
         businessName: form.businessName.value,
         businessWebsite: form.businessWebsite.value,
@@ -49,8 +51,9 @@ const handleSubmit = async (e) => {
       setSubmitted(true);
     } catch (err) {
       console.error("[VoicePilot] request-demo form error", err);
-      // Still show success so the user isn't blocked, but log the error.
-      setSubmitted(true);
+      setErrorMsg(
+        "We couldn't submit your request. Please try again in a moment."
+      );
     } finally {
       setLoading(false);
     }
@@ -177,6 +180,11 @@ const handleSubmit = async (e) => {
                 </div>
               </div>
 
+{errorMsg && (
+                <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+                  {errorMsg}
+                </p>
+              )}
               <button
                 type="submit"
                 disabled={loading}
