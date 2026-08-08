@@ -91,17 +91,9 @@ const handleSubmit = async (e) => {
             </motion.div>
           ) : (
 <form
-              name="request-demo"
-              method="POST"
-              data-netlify="true"
-              netlify-honeypot="bot-field"
               onSubmit={handleSubmit}
               className="space-y-6 rounded-3xl border border-line bg-white p-8 shadow-xl shadow-ink/5 sm:p-10"
             >
-              <input type="hidden" name="form-name" value="request-demo" />
-              <p className="hidden">
-                <label>Don&rsquo;t fill this out: <input name="bot-field" /></label>
-              </p>
               <div className="grid gap-6 sm:grid-cols-2">
                 {FIELDS.map((f) => (
                   <div key={f.name} className={f.name === "businessWebsite" ? "sm:col-span-2" : ""}>

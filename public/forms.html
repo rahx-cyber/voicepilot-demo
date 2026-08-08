@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Netlify Forms Definition</title>
+  </head>
+  <body>
+    <!--
+      Netlify Next.js Runtime v5 Forms migration:
+      The React forms are submitted via AJAX/fetch (see lib/netlifyForms.js).
+      Because the visible forms are client-rendered, Netlify cannot detect
+      them from the prerendered output. This static blueprint file is what
+      the build scans to register both forms and their fields.
+      Field `name` attributes below must EXACTLY match the React forms.
+    -->
+
+    <!-- Contact form (blueprint for Netlify Forms) -->
+    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="contact" />
+      <p><label>Name <input type="text" name="name" /></label></p>
+      <p><label>Email <input type="email" name="email" /></label></p>
+      <p><label>Message <textarea name="message"></textarea></label></p>
+      <p>
+        <label>Don&rsquo;t fill this out if you&rsquo;re human: <input name="bot-field" /></label>
+      </p>
+    </form>
+
+    <!-- Request demo form (blueprint for Netlify Forms) -->
+    <form name="request-demo" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="request-demo" />
+      <p><label>Full Name <input type="text" name="name" /></label></p>
+      <p><label>Business Name <input type="text" name="businessName" /></label></p>
+      <p><label>Business Website <input type="text" name="businessWebsite" /></label></p>
+      <p><label>Email <input type="email" name="email" /></label></p>
+      <p><label>Phone <input type="tel" name="phone" /></label></p>
+      <p><label>Industry <select name="industry"><option>Other</option></select></label></p>
+      <p><label>Reception <input type="text" name="reception" /></label></p>
+      <p><label>Volume <input type="text" name="volume" /></label></p>
+      <p><label>Challenge <textarea name="challenge"></textarea></label></p>
+      <p>
+        <label>Don&rsquo;t fill this out if you&rsquo;re human: <input name="bot-field" /></label>
+      </p>
+    </form>
+  </body>
+</html>
+

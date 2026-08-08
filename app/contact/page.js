@@ -57,17 +57,9 @@ const handleSubmit = async (e) => {
               </div>
             ) : (
 <form
-                name="contact"
-                method="POST"
-                data-netlify="true"
-                netlify-honeypot="bot-field"
                 onSubmit={handleSubmit}
                 className="space-y-5 rounded-3xl border border-line bg-white p-8 shadow-xl shadow-ink/5"
               >
-                <input type="hidden" name="form-name" value="contact" />
-                <p className="hidden">
-                  <label>Don&rsquo;t fill this out: <input name="bot-field" /></label>
-                </p>
                 <div>
                   <label className="mb-1.5 block text-sm font-medium text-ink" htmlFor="c-name">
                     Name
