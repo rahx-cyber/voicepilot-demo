@@ -1,8 +1,9 @@
-# Netlify configuration for the Next.js runtime.
-# The @netlify/plugin-nextjs plugin manages the build and output directory
-# itself, so we do NOT set a manual `command` or `publish` here — adding
-# them conflicts with the plugin and causes the deploy to fail.
-
-[[plugins]]
-  package = "@netlify/plugin-nextjs"
+# Netlify configuration for the modern Next.js runtime.
+# Next.js 16.x uses Netlify's automatic OpenNext adapter at build time, so no
+# legacy plugin (@netlify/plugin-nextjs) or manual `publish` / `command`
+# overrides are needed. Netlify detects Next.js automatically and handles the
+# build, output directory, and form submission routing (Netlify Forms).
+#
+# Keep `build.command` (and any non-`publish` settings) minimal. Do NOT add a
+# manual `publish = ".next"` here — that conflicts with the automatic adapter.
 
