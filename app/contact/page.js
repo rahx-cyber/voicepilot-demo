@@ -62,7 +62,16 @@ const form = e.currentTarget;
                 onSubmit={handleSubmit}
                 className="space-y-5 rounded-3xl border border-line bg-white p-8 shadow-xl shadow-ink/5"
               >
-                <input type="hidden" name="form-name" value="contact" />
+<input type="hidden" name="form-name" value="contact" />
+                <input
+                  type="hidden"
+                  name="bot-field"
+                  id="c-bot-field"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                />
                 <div>
                   <label className="mb-1.5 block text-sm font-medium text-ink" htmlFor="c-name">
                     Name

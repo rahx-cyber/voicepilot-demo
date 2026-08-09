@@ -8,12 +8,22 @@
   </head>
   <body>
     <!--
-      Netlify Next.js Runtime v5 Forms migration:
-      The React forms are submitted via AJAX/fetch (see lib/netlifyForms.js).
-      Because the visible forms are client-rendered, Netlify cannot detect
-      them from the prerendered output. This static blueprint file is what
-      the build scans to register both forms and their fields.
-      Field `name` attributes below must EXACTLY match the React forms.
+      Netlify Next.js Runtime v5 Forms integration.
+      This dedicated static HTML file is the form blueprint that Netlify scans
+      at build time to register both forms ("contact" and "request-demo") and
+      their fields under Netlify → Forms.
+
+      The visible React forms are client-rendered, so Netlify cannot detect
+      them from the prerendered output. They submit via AJAX/fetch to this
+      static file's path (see lib/netlifyForms.js):
+
+        POST /__forms.html
+
+      Because /__forms.html is a static file (not a Next.js application
+      route), Netlify Forms intercepts the POST and stores the submission —
+      it is never routed to the Next.js runtime.
+
+      Field `name` attributes below MUST EXACTLY match the React forms.
     -->
 
     <!-- Contact form (blueprint for Netlify Forms) -->
@@ -45,4 +55,3 @@
     </form>
   </body>
 </html>
-

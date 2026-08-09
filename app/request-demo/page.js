@@ -91,6 +91,15 @@ const form = e.currentTarget;
               className="space-y-6 rounded-3xl border border-line bg-white p-8 shadow-xl shadow-ink/5 sm:p-10"
             >
               <input type="hidden" name="form-name" value="request-demo" />
+              <input
+                type="hidden"
+                name="bot-field"
+                id="rd-bot-field"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
               <div className="grid gap-6 sm:grid-cols-2">
                 {FIELDS.map((f) => (
                   <div key={f.name} className={f.name === "businessWebsite" ? "sm:col-span-2" : ""}>
