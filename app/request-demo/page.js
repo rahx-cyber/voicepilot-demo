@@ -85,6 +85,8 @@ const form = e.currentTarget;
           ) : (
 <form
               name="request-demo"
+              method="POST"
+              data-netlify="true"
               onSubmit={handleSubmit}
               className="space-y-6 rounded-3xl border border-line bg-white p-8 shadow-xl shadow-ink/5 sm:p-10"
             >
